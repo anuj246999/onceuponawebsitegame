@@ -1,0 +1,4 @@
+[build]
+  base = "grimdate-afterlife-main"
+  command = "npm install && npm run build"
+  publish = "dist"

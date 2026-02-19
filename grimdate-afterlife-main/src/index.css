@@ -1,0 +1,372 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+
+/* GrimDate™ Design System — Creepy Pastel Goth
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core palette */
+    --background: 270 100% 4%;
+    --foreground: 270 100% 92%;
+
+    --card: 270 60% 8%;
+    --card-foreground: 270 100% 92%;
+
+    --popover: 270 60% 8%;
+    --popover-foreground: 270 100% 92%;
+
+    /* Violet primary */
+    --primary: 271 91% 65%;
+    --primary-foreground: 270 100% 4%;
+
+    /* Dark violet secondary */
+    --secondary: 270 50% 15%;
+    --secondary-foreground: 270 100% 85%;
+
+    /* Muted */
+    --muted: 270 40% 12%;
+    --muted-foreground: 270 30% 55%;
+
+    /* Ectoplasm green accent */
+    --accent: 142 71% 58%;
+    --accent-foreground: 142 80% 10%;
+
+    /* Destructive red-pink */
+    --destructive: 345 80% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 270 40% 18%;
+    --input: 270 40% 12%;
+    --ring: 271 91% 65%;
+
+    --radius: 0.75rem;
+
+    /* GrimDate extras */
+    --ectoplasm: 142 71% 58%;
+    --soul: 270 100% 85%;
+    --void: 270 100% 2%;
+    --gore: 345 80% 45%;
+    --bone: 45 60% 75%;
+    --corruption: 300 60% 50%;
+
+    --sidebar-background: 270 60% 6%;
+    --sidebar-foreground: 270 100% 85%;
+    --sidebar-primary: 271 91% 65%;
+    --sidebar-primary-foreground: 270 100% 4%;
+    --sidebar-accent: 270 40% 12%;
+    --sidebar-accent-foreground: 270 100% 85%;
+    --sidebar-border: 270 40% 15%;
+    --sidebar-ring: 271 91% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    @apply bg-background text-foreground;
+    font-family: 'JetBrains Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-horror {
+    font-family: 'IM Fell English', serif;
+  }
+}
+
+/* GrimDate custom utilities */
+@layer utilities {
+  .text-ectoplasm {
+    color: hsl(var(--ectoplasm));
+  }
+  .text-gore {
+    color: hsl(var(--gore));
+  }
+  .text-bone {
+    color: hsl(var(--bone));
+  }
+  .text-soul {
+    color: hsl(var(--soul));
+  }
+  .text-corruption {
+    color: hsl(var(--corruption));
+  }
+  .bg-void {
+    background: hsl(var(--void));
+  }
+  .border-ectoplasm {
+    border-color: hsl(var(--ectoplasm));
+  }
+  .border-gore {
+    border-color: hsl(var(--gore));
+  }
+  .glow-violet {
+    box-shadow: 0 0 30px hsl(271 91% 65% / 0.3), 0 0 60px hsl(271 91% 65% / 0.1);
+  }
+  .glow-ectoplasm {
+    box-shadow: 0 0 20px hsl(142 71% 58% / 0.5), 0 0 40px hsl(142 71% 58% / 0.2);
+  }
+  .glow-gore {
+    box-shadow: 0 0 20px hsl(345 80% 55% / 0.5), 0 0 40px hsl(345 80% 55% / 0.2);
+  }
+  .shadow-card-grim {
+    box-shadow: 0 8px 32px hsl(270 100% 2% / 0.8), 0 2px 8px hsl(270 100% 2% / 0.6), 0 0 1px hsl(271 91% 65% / 0.3);
+  }
+}
+
+/* GrimDate Animations */
+@keyframes float-soul {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.6; }
+  25% { transform: translateY(-20px) translateX(10px); opacity: 0.9; }
+  75% { transform: translateY(-10px) translateX(-8px); opacity: 0.4; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  70% { transform: scale(1); }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-3px, 2px); }
+  40% { transform: translate(3px, -2px); }
+  60% { transform: translate(-2px, -3px); }
+  80% { transform: translate(2px, 3px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes decay-in {
+  from { filter: blur(8px); opacity: 0; transform: scale(0.95) translateY(20px); }
+  to { filter: blur(0); opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes swipe-left {
+  to { transform: translateX(-150%) rotate(-30deg); opacity: 0; }
+}
+
+@keyframes swipe-right {
+  to { transform: translateX(150%) rotate(30deg); opacity: 0; }
+}
+
+@keyframes sanity-drain {
+  0%, 100% { filter: hue-rotate(0deg) saturate(1); }
+  50% { filter: hue-rotate(20deg) saturate(1.5); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.4; }
+  95% { opacity: 1; }
+  97% { opacity: 0.6; }
+  98% { opacity: 1; }
+}
+
+@keyframes crack-in {
+  from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%); opacity: 0; }
+  to { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); opacity: 1; }
+}
+
+@keyframes ectoplasm-drip {
+  0% { transform: scaleY(0); transform-origin: top; }
+  100% { transform: scaleY(1); transform-origin: top; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px hsl(271 91% 65% / 0.3); }
+  50% { box-shadow: 0 0 30px hsl(271 91% 65% / 0.7), 0 0 60px hsl(271 91% 65% / 0.3); }
+}
+
+@keyframes skull-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(5deg); }
+  66% { transform: translateY(-8px) rotate(-3deg); }
+}
+
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+@layer utilities {
+  .animate-float-soul { animation: float-soul 6s ease-in-out infinite; }
+  .animate-heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+  .animate-glitch { animation: glitch 0.3s ease-in-out; }
+  .animate-decay-in { animation: decay-in 0.6s ease-out forwards; }
+  .animate-sanity-drain { animation: sanity-drain 3s ease-in-out infinite; }
+  .animate-flicker { animation: flicker 4s linear infinite; }
+  .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+  .animate-skull-float { animation: skull-float 4s ease-in-out infinite; }
+  .animate-accordion-down { animation: accordion-down 0.2s ease-out; }
+  .animate-accordion-up { animation: accordion-up 0.2s ease-out; }
+  .animate-swipe-left { animation: swipe-left 0.4s ease-in forwards; }
+  .animate-swipe-right { animation: swipe-right 0.4s ease-in forwards; }
+  
+  .font-horror { font-family: 'IM Fell English', serif; }
+  .font-mono-grim { font-family: 'JetBrains Mono', monospace; }
+
+  /* Scanline overlay */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(270 100% 2% / 0.15) 2px,
+      hsl(270 100% 2% / 0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+  }
+}
+
+/* ====== Enhanced Animations & Visual Polish ====== */
+
+/* Blood drip border effect */
+@keyframes blood-drip {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 200%; }
+}
+
+/* Eerie ambient glow */
+@keyframes eerie-glow {
+  0%, 100% { box-shadow: 0 0 15px hsl(271 91% 65% / 0.15), 0 0 45px hsl(271 91% 65% / 0.05); }
+  50% { box-shadow: 0 0 25px hsl(271 91% 65% / 0.35), 0 0 80px hsl(271 91% 65% / 0.12); }
+}
+
+/* Ghostly hover float */
+@keyframes ghost-hover {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-6px) rotate(0.5deg); }
+  75% { transform: translateY(-3px) rotate(-0.5deg); }
+}
+
+/* Slide up entrance */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Text shimmer effect */
+@keyframes text-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Spooky wobble */
+@keyframes spooky-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(3deg); }
+  30% { transform: rotate(-3deg); }
+  45% { transform: rotate(2deg); }
+  60% { transform: rotate(-1deg); }
+  75% { transform: rotate(0.5deg); }
+}
+
+/* Blood pulse for borders */
+@keyframes blood-pulse {
+  0%, 100% { border-color: hsl(345 80% 35% / 0.3); }
+  50% { border-color: hsl(345 80% 55% / 0.7); }
+}
+
+/* Fade in stagger helper */
+@keyframes stagger-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Utility classes for new animations */
+@layer utilities {
+  .animate-eerie-glow { animation: eerie-glow 3s ease-in-out infinite; }
+  .animate-ghost-hover { animation: ghost-hover 4s ease-in-out infinite; }
+  .animate-slide-up { animation: slide-up 0.5s ease-out forwards; }
+  .animate-spooky-wobble { animation: spooky-wobble 0.6s ease-in-out; }
+  .animate-blood-pulse { animation: blood-pulse 2s ease-in-out infinite; }
+  .animate-stagger-in { animation: stagger-in 0.4s ease-out forwards; }
+
+  .text-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(270 100% 85%) 0%,
+      hsl(271 91% 65%) 40%,
+      hsl(142 71% 58%) 60%,
+      hsl(270 100% 85%) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-shimmer 4s linear infinite;
+  }
+}
+
+/* Enhanced button hover effects */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), hsl(271 91% 65% / 0.08) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+button:hover::after {
+  opacity: 1;
+}
+
+/* Card hover lift */
+.shadow-card-grim {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.shadow-card-grim:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px hsl(270 100% 2% / 0.9), 0 4px 12px hsl(270 100% 2% / 0.7), 0 0 2px hsl(271 91% 65% / 0.4);
+}
+
+/* Custom cursor */
+html {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E💀%3C/text%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(270 100% 4%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(271 91% 65% / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(271 91% 65% / 0.5);
+}
+
